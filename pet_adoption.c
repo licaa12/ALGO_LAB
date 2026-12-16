@@ -11,47 +11,43 @@
 #define DATE_LEN    16
 #define INIT_CAP    4
 #define MAX_FIELDS  12
-#define VACCINE_FEE 150000.0   /* biaya vaksin jika belum divaksin */
+#define VACCINE_FEE 150000.0   
 
-/* ---------- ENUM jenis hewan ---------- */
 enum Species { DOG = 1, CAT, BIRD, RABBIT };
 
-/* ---------- UNION: detail khusus tiap jenis hewan ----------
- * Hanya satu anggota yang dipakai sesuai jenis hewannya
- * sehingga memori dibagi bersama (hemat memori).            */
+
 typedef union {
-    int   trainingLevel;   /* DOG    : level latihan 0-5       */
-    char  furType[16];     /* CAT    : tipe bulu (Short/Long)  */
-    float wingspanCm;      /* BIRD   : rentang sayap (cm)      */
-    int   litterTrained;   /* RABBIT : 1 = sudah litter-train  */
+    int   trainingLevel;
+    char  furType[16];
+    float wingspanCm;
+    int   litterTrained;
 } PetDetail;
 
-/* ---------- STRUCT data hewan ---------- */
+
 typedef struct {
     int       id;
     char      name[STR_LEN];
-    int       species;            /* nilai enum Species */
+    int       species;            
     char      breed[STR_LEN];
-    int       ageMonths;          /* umur dalam bulan */
-    int       vaccinated;         /* 1 = sudah, 0 = belum */
+    int       ageMonths;
+    int       vaccinated;
     PetDetail detail;
-    int       adopted;            /* 0 = tersedia, 1 = sudah diadopsi */
+    int       adopted;
     char      adopterName[STR_LEN];
     char      adopterPhone[PHONE_LEN];
     char      adoptDate[DATE_LEN];
-    double    feePaid;            /* biaya yang dibayar saat adopsi */
+    double    feePaid;
 } Pet;
 
-/* ---------- STRUCT database (array dinamis) ---------- */
+
 typedef struct {
-    Pet *data;      /* dialokasikan dengan malloc/realloc */
+    Pet *data;      
     int  count;
     int  capacity;
     int  nextId;
 } Database;
 
-/* ================= PROTOTYPE ================= */
-/* utilitas input */
+
 void   readLine(const char *prompt, char *buf, int size);
 int    readInt(const char *prompt, int min, int max);
 double readDouble(const char *prompt, double min, double max);
@@ -59,7 +55,7 @@ void   pressEnter(void);
 void   getToday(char *out, int size);
 int    containsIgnoreCase(const char *text, const char *key);
 
-/* helper hewan */
+
 const char *speciesName(int s);
 double calculateFee(const Pet *p);
 void   formatAge(int months, char *out, size_t size);
@@ -67,19 +63,19 @@ void   detailToString(const Pet *p, char *out, size_t size);
 void   inputDetail(Pet *p);
 int    selectSpecies(void);
 
-/* memori & database */
+
 void   initDatabase(Database *db);
 void   ensureCapacity(Database *db);
 void   freeDatabase(Database *db);
 int    findIndexById(const Database *db, int id);
 
-/* file */
+
 void   loadData(Database *db);
 void   saveData(const Database *db);
 void   appendLog(const char *type, const Pet *p, double fee);
 void   showHistory(void);
 
-/* CRUD */
+
 void   addPet(Database *db);
 void   viewPets(const Database *db);
 void   updatePet(Database *db);
@@ -88,15 +84,15 @@ void   printTableHeader(void);
 void   printTableRow(const Pet *p);
 void   printPetDetail(const Pet *p);
 
-/* adopsi */
+
 void   adoptPet(Database *db);
 void   returnPet(Database *db);
 
-/* searching */
+
 int    binarySearchId(const Pet *arr, int low, int high, int target);
 void   searchMenu(Database *db);
 
-/* sorting */
+
 int    comparePets(const Pet *a, const Pet *b, int key, int asc);
 void   swapPets(Pet *a, Pet *b);
 void   bubbleSort(Pet *arr, int n, int key, int asc);
@@ -105,11 +101,10 @@ int    partition(Pet *arr, int low, int high, int key, int asc);
 void   quickSort(Pet *arr, int low, int high, int key, int asc);
 void   sortMenu(Database *db);
 
-/* statistik */
 double sumFeePaid(const Pet *p, int n);
 void   showStatistics(const Database *db);
 
-/* ================= MAIN ================= */
+
 int main(void)
 {
     Database db;
@@ -155,14 +150,11 @@ int main(void)
         if (choice != 0) pressEnter();
     } while (choice != 0);
 
-    freeDatabase(&db);   /* bebaskan memori dinamis */
+    freeDatabase(&db);   
     return 0;
 }
 
-/* ================= UTILITAS INPUT ================= */
 
-/* Membaca satu baris teks tidak kosong. Karakter '|' diganti '-'
- * agar tidak merusak format file.                                */
 void readLine(const char *prompt, char *buf, int size)
 {
     char *start;
@@ -956,9 +948,7 @@ void sortMenu(Database *db)
         printTableRow(&db->data[i]);
 }
 
-/* ================= STATISTIK ================= */
 
-/* Penjumlahan biaya terbayar secara REKURSIF dengan pointer */
 double sumFeePaid(const Pet *p, int n)
 {
     if (n == 0) return 0.0;
