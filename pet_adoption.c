@@ -1,32 +1,3 @@
-/*
- * ===========================================================
- *  PET ADOPTION MANAGEMENT SYSTEM
- *  COMP6360004 - Algorithm and Programming (Final Project)
- * ===========================================================
- *  Fitur utama:
- *   - Menu, Input, Output
- *   - CRUD (Create, Read, Update, Delete) data hewan
- *   - Proses adopsi & pengembalian (return) hewan
- *   - Searching : Binary Search (rekursif) by ID,
- *                 Linear Search by Nama & Jenis hewan
- *   - Sorting   : Bubble, Selection, Quick Sort (rekursif)
- *   - File      : pets.txt (data), adoption_log.txt (riwayat)
- *
- *  Kompatibel dengan Dev-C++ 5.11 (TDM-GCC 4.9.2) setelan default
- *  (gaya C89: semua variabel dideklarasikan di awal blok).
- *
- *  Topik materi yang dipakai:
- *   - Operator, Operand, Arithmetic : perhitungan biaya adopsi, umur, statistik
- *   - Selection (if / switch)       : validasi, menu, aturan biaya
- *   - Repetition (for/while/do)     : menu loop, input validation, tabel
- *   - Pointers and Arrays           : pointer traversal, array statistik, pointer arithmetic
- *   - Function and Recursion        : binary search, quick sort, sum fee rekursif
- *   - Structure and Union           : struct Pet, union PetDetail (detail per jenis hewan)
- *   - Memory Allocation             : malloc, realloc, free (array dinamis)
- *   - File Processing               : fopen, fgets, fprintf, fclose
- * ===========================================================
- */
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
